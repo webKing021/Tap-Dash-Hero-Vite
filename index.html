@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="description" content="Tap Dash Hero - An electrifying cyberpunk endless runner game. Dodge obstacles, collect power-ups, and chase the high score!" />
+    <meta name="theme-color" content="#0a0a12" />
+    <title>Tap Dash Hero | Cyberpunk Endless Runner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind = tailwind || {};
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'neon-cyan': '#00f3ff',
+              'neon-pink': '#ff00ff',
+              'neon-yellow': '#ffff00',
+              'neon-green': '#00ff00',
+              'slate-950': '#020617',
+            },
+            fontFamily: {
+              display: ['Orbitron', 'monospace'],
+              body: ['Rajdhani', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Rajdhani', sans-serif;
+        background: #0a0a12;
+        overflow: hidden;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* Custom animations */
+      @keyframes pulse-fast {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.8; transform: scale(1.05); }
+      }
+
+      @keyframes pulse-slow {
+        0%, 100% { opacity: 0.8; }
+        50% { opacity: 1; }
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+      }
+
+      @keyframes glow {
+        0%, 100% { filter: brightness(1); }
+        50% { filter: brightness(1.5); }
+      }
+
+      @keyframes slide-up {
+        from { transform: translateY(20px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+
+      .animate-pulse-fast {
+        animation: pulse-fast 2s ease-in-out infinite;
+      }
+
+      .animate-pulse-slow {
+        animation: pulse-slow 3s ease-in-out infinite;
+      }
+
+      .animate-float {
+        animation: float 3s ease-in-out infinite;
+      }
+
+      .animate-glow {
+        animation: glow 2s ease-in-out infinite;
+      }
+
+      .animate-slide-up {
+        animation: slide-up 0.5s ease-out forwards;
+      }
+
+      /* Neon colors */
+      .text-neon-blue { color: #00f3ff; }
+      .text-neon-pink { color: #ff00ff; }
+      .text-neon-yellow { color: #ffff00; }
+      .text-neon-green { color: #00ff00; }
+      .border-neon-cyan { border-color: #00f3ff; }
+      .bg-neon-yellow { background-color: #ffff00; }
+
+      /* Glassmorphism effects */
+      .glass {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .glass-strong {
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      /* Custom fonts */
+      .font-display {
+        font-family: 'Orbitron', monospace;
+      }
+
+      .font-body {
+        font-family: 'Rajdhani', sans-serif;
+      }
+
+      /* Prevent pull-to-refresh and bounce on mobile */
+      html, body {
+        overscroll-behavior: none;
+        touch-action: none;
+        position: fixed;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Loading screen */
+      #loading {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, #0a0a12 0%, #1a0a2e 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease-out;
+      }
+
+      #loading.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .loader {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(0, 243, 255, 0.2);
+        border-top-color: #00f3ff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="loading">
+      <div class="loader"></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <script>
+      // Hide loading screen once app loads
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          document.getElementById('loading').classList.add('hidden');
+        }, 1000);
+      });
+
+      // Prevent context menu on long press (mobile)
+      window.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      // Prevent zoom on double tap (mobile)
+      let lastTouchEnd = 0;
+      document.addEventListener('touchend', (e) => {
+        const now = Date.now();
+        if (now - lastTouchEnd <= 300) {
+          e.preventDefault();
+        }
+        lastTouchEnd = now;
+      }, false);
+    </script>
+  </body>
+</html>
